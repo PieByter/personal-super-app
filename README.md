@@ -12,6 +12,7 @@ personal-super-app/
 ├── mobile/           # Flutter (iOS, Android, Web)
 │   ├── lib/presentation/modules/  # 9 module screens
 │   └── lib/data/     # API service & local DB
+├── web/              # Next.js 15 web app (9 modul, demo mode, PWA)
 └── database/         # PostgreSQL schema.sql
 ```
 
@@ -100,6 +101,22 @@ bisa dicoba). Tidak perlu menjalankan backend sama sekali.
 
 - Mode demo diingat sampai Anda menekan **Sign Out** (kembali ke halaman login).
 - Semua data demo hilang saat aplikasi ditutup / di-refresh (web).
+
+### 4. Web App (Next.js)
+
+Versi web yang lebih ringan dan web-friendly ada di folder `web/` (Next.js 15 +
+React 19 + TypeScript, PWA-ready, demo mode tersimpan di `localStorage`):
+
+```bash
+cd web
+npm install
+npm run dev        # http://localhost:3001
+```
+
+- Klik **"Coba Demo (Tanpa Login)"** di halaman awal — tidak perlu backend/database.
+- Atau login dengan akun asli jika backend + database sudah berjalan
+  (`NEXT_PUBLIC_API_URL`, default `http://localhost:3000/api`).
+- Detail fitur dan rute ada di `web/README.md`.
 
 Point the app at another API:
 

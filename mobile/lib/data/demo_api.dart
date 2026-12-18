@@ -1550,8 +1550,8 @@ class DemoApi {
       });
     }
 
-    // Streak 10 hari termasuk hari ini.
-    for (var offset = 0; offset >= -9; offset--) {
+    // Streak 7 hari termasuk hari ini.
+    for (var offset = 0; offset >= -6; offset--) {
       addLog(habitWater, offset, mood: offset == 0 ? 'good' : null);
     }
     // Streak 5 hari kemarin, plus blok 6 hari sebelumnya.
