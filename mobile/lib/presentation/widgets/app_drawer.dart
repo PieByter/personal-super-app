@@ -94,7 +94,9 @@ class AppDrawer extends StatelessWidget {
                         ),
                   ),
                   Text(
-                    'Your personal operating system',
+                    ApiService().isDemoMode
+                        ? 'Mode Demo — data contoh'
+                        : 'Your personal operating system',
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ],

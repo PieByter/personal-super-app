@@ -91,6 +91,16 @@ flutter run -d windows     # desktop
 flutter run                # Android / iOS device or emulator
 ```
 
+#### Demo Mode (tanpa backend / login)
+
+Mau coba prototypenya tanpa database dan tanpa login? Di halaman login, tekan
+**"Coba Demo (Tanpa Login)"**. Aplikasi langsung masuk ke dashboard dengan data
+contoh di semua 9 modul (tersimpan di memori, jadi create/update/delete tetap
+bisa dicoba). Tidak perlu menjalankan backend sama sekali.
+
+- Mode demo diingat sampai Anda menekan **Sign Out** (kembali ke halaman login).
+- Semua data demo hilang saat aplikasi ditutup / di-refresh (web).
+
 Point the app at another API:
 
 ```bash

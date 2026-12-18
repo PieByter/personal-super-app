@@ -43,6 +43,20 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
+  /// Opens the app in Demo Mode: sample data served locally, no backend/login.
+  Future<void> _enterDemo() async {
+    setState(() {
+      _isLoading = true;
+      _error = null;
+    });
+    try {
+      await ApiService().enterDemoMode();
+      if (mounted) context.go('/dashboard');
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -133,6 +147,36 @@ class _LoginScreenState extends State<LoginScreen> {
                       child: const Text('Forgot password?'),
                     ),
                   ],
+                  const SizedBox(height: 8),
+                  const Row(
+                    children: [
+                      Expanded(child: Divider()),
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 12),
+                        child:
+                            Text('atau', style: TextStyle(color: Colors.grey)),
+                      ),
+                      Expanded(child: Divider()),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton.icon(
+                      onPressed: _isLoading ? null : _enterDemo,
+                      icon: const Icon(Icons.play_circle_outline),
+                      label: const Text('Coba Demo (Tanpa Login)'),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Jelajahi semua modul dengan data contoh — tanpa backend & database.',
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodySmall
+                        ?.copyWith(color: Colors.grey),
+                  ),
                 ],
               ),
             ),

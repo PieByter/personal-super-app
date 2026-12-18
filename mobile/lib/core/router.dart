@@ -56,6 +56,7 @@ class AppRouter {
     redirect: (context, state) async {
       final prefs = await SharedPreferences.getInstance();
       final hasToken = await ApiService().isLoggedIn();
+      final demoMode = prefs.getBool(StorageKeys.demoMode) ?? false;
       final biometricEnabled =
           prefs.getBool(StorageKeys.biometricEnabled) ?? false;
       final isAuthRoute =
@@ -72,7 +73,8 @@ class AppRouter {
       }
 
       // Logged in: if biometric is enabled, require unlock first.
-      if (biometricEnabled) {
+      // Demo mode skips the lock so the prototype can be opened instantly.
+      if (biometricEnabled && !demoMode) {
         return '/lock';
       }
 

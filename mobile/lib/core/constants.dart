@@ -28,6 +28,7 @@ class StorageKeys {
   static const String accentColor = 'accent_color';
   static const String biometricEnabled = 'biometric_enabled';
   static const String locale = 'app_locale';
+  static const String demoMode = 'demo_mode';
 }
 
 class AppColors {

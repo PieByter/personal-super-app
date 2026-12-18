@@ -123,6 +123,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
       appBar: AppBar(title: const Text('Settings')),
       body: ListView(
         children: [
+          if (ApiService().isDemoMode)
+            const Card(
+              margin: EdgeInsets.all(12),
+              child: ListTile(
+                leading: Icon(Icons.science_outlined),
+                title: Text('Mode Demo'),
+                subtitle: Text(
+                  'Data contoh tersimpan sementara di memori. Tekan Sign Out untuk keluar dari mode demo.',
+                ),
+              ),
+            ),
           ListTile(
             leading: const Icon(Icons.person),
             title: const Text('Profile'),
